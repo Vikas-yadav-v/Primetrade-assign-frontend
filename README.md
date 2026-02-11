@@ -14,57 +14,78 @@ Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 The page will reload when you make changes.\
 You may also see any lint errors in the console.
 
-### `npm test`
+# Task Manager Frontend (React + Redux)
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+This is the **Frontend** of the Task Manager application built using:
 
-### `npm run build`
+- React (Create React App)  
+- Redux Toolkit  
+- React Router DOM  
+- Tailwind CSS  
+- Axios  
+- JWT Authentication  
+- Protected Routes  
+- Task CRUD + Filters + Status UI
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+##  Features
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Authentication
+- Register user
+- Login user
+- Store JWT token in localStorage
+- Fetch logged-in user profile (`/auth/me`)
+- Logout functionality
+- Protected routes (Dashboard, Tasks)
 
-### `npm run eject`
+### Task Management
+- Create task
+- View tasks list
+- Edit task title
+- Delete task
+- Toggle status (Pending ↔ Done)
+- Status shown as colored tag
+  - Done → Green
+  - Pending → Red
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Filters
+- Search tasks by title
+- Filter by status (pending / done)
+- Clear filters
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Clean UI Architecture
+- Components split properly:
+  - `TaskFilter.jsx`
+  - `TaskList.jsx`
+  - `Navbar.jsx`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Project Folder Structure
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+src/
+    components/
+        Navbar.jsx
+        task/
+            TaskFilter.jsx
+            TaskList.jsx
+        ErrorBoundart.js
+        ProtectedRoutes.js
+    constants/
+        routes.js
+    pages/
+        Login.jsx
+        Register.jsx
+        Dashboard.jsx
+        Tasks.jsx
+    services/
+        auth
+            authAPI.js
+        task
+            taskAPI.js
+        axios.js
+    store/
+        task/
+            taskSlice.js
+        store.js
+        authSlice.js
+App.js
+index.js
